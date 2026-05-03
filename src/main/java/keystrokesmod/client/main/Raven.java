@@ -8,6 +8,7 @@ import java.util.concurrent.ScheduledExecutorService;
 
 import com.google.common.eventbus.EventBus;
 
+import keystrokesmod.client.clickgui.apple.AppleClickGui;
 import keystrokesmod.client.clickgui.kv.KvCompactGui;
 import keystrokesmod.client.clickgui.raven.ClickGui;
 import keystrokesmod.client.command.CommandManager;
@@ -92,6 +93,7 @@ public class Raven {
 
     public static ClickGui clickGui;
     public static KvCompactGui kvCompactGui;
+    public static AppleClickGui appleClickGui;
     // public static TabGui tabGui;
 
     private static final ScheduledExecutorService ex = Executors.newScheduledThreadPool(2);
@@ -125,6 +127,7 @@ public class Raven {
         commandManager = new CommandManager();
         clickGui = new ClickGui();
         kvCompactGui = new KvCompactGui();
+        appleClickGui = new AppleClickGui();
         configManager = new ConfigManager();
         clientConfig = new ClientConfig();
         clientConfig.applyConfig();
