@@ -13,7 +13,7 @@ public class GuiModule extends Module {
 
     private static ComboSetting preset;
 
-    private static TickSetting cleanUp, reset, betagui, rainbowNotification, notifications;
+    private static TickSetting cleanUp, reset, betagui, rainbowNotification, notifications, modernGui;
 
     public static int guiScale;
 
@@ -21,6 +21,7 @@ public class GuiModule extends Module {
         super("Gui", ModuleCategory.client);
         withKeycode(54);
 
+        this.registerSetting(modernGui = new TickSetting("Modern (Apple) GUI", true));
         this.registerSetting(betagui = new TickSetting("beta gui (VERY BETA)", false));
         this.registerSetting(cleanUp = new TickSetting("Clean Up", false));
         this.registerSetting(reset = new TickSetting("Reset position", false));
@@ -44,18 +45,24 @@ public class GuiModule extends Module {
 
     @Override
     public void onEnable() {
-        if (Utils.Player.isPlayerInGame() && ((mc.currentScreen != Raven.clickGui) || (mc.currentScreen != Raven.kvCompactGui)))
-            if(betagui.isToggled()) {
+        if (Utils.Player.isPlayerInGame()
+                && mc.currentScreen != Raven.clickGui
+                && mc.currentScreen != Raven.kvCompactGui
+                && mc.currentScreen != Raven.appleClickGui) {
+            if (modernGui != null && modernGui.isToggled() && Raven.appleClickGui != null) {
+                mc.displayGuiScreen(Raven.appleClickGui);
+                Raven.appleClickGui.initGui();
+            } else if (betagui.isToggled()) {
                 guiScale = mc.gameSettings.guiScale;
                 mc.gameSettings.guiScale = 3;
                 mc.displayGuiScreen(Raven.kvCompactGui);
                 Raven.kvCompactGui.initGui();
                 Raven.kvCompactGui.initGui(); //no idea why this works
-            }
-            else {
+            } else {
                 mc.displayGuiScreen(Raven.clickGui);
                 Raven.clickGui.initMain();
             }
+        }
 
         this.disable();
     }
